@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title> </title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Inter 與 Noto Sans TC 字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+            kr: ['"Noto Sans KR"', '"Noto Sans TC"', 'sans-serif'],
+            mono: ['"Inter"', 'monospace']
+          },
+          colors: {
+            deepsea: '#0f3d5e',
+            skybusan: '#1e88e5',
+            icebg: '#f0f6fb',
+            naver: '#03c75a',
+            naverDark: '#02b350',
+            priceBg: '#fef3c7',
+            priceText: '#92400e',
+            alertBg: '#fee2e2',
+            alertText: '#b91c1c'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 隱藏橫向捲軸但保留流暢滑動體驗 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 等寬數字對齊時間軸 */
+    .tabular-time {
+      font-variant-numeric: tabular-nums;
+    }
+    /* 勾選完成狀態樣式 */
+    .item-done .item-title {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    .item-done .item-sub {
+      color: #cbd5e1;
+    }
+    .item-done .price-badge {
+      opacity: 0.55;
+    }
+  </style>
+</head>
+<body class="bg-slate-200/80 text-slate-800 antialiased selection:bg-sky-200 selection:text-deepsea">
+
+  <!-- 手機優先置中主容器 (無任何頂部大標題橫幅，直接從分頁切換列開始) -->
+  <div class="max-w-[520px] mx-auto min-h-screen bg-icebg shadow-xl flex flex-col">
+
+    <!-- 黏性橫向滑動分頁導覽列 (Sticky Tabs，直接置頂保留最大閱讀空間) -->
+    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-2.5 py-2 shadow-sm">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button type="button" data-tab="day1" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-center transition font-bold text-xs leading-tight bg-deepsea text-white shadow-sm">
+          <div>Day 1</div>
+          <div class="text-[10px] opacity-90 font-normal mt-0.5">1/9 六</div>
+        </button>
+        <button type="button" data-tab="day2" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-center transition font-bold text-xs leading-tight bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <div>Day 2</div>
+          <div class="text-[10px] opacity-80 font-normal mt-0.5">1/10 日</div>
+        </button>
+        <button type="button" data-tab="day3" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-center transition font-bold text-xs leading-tight bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <div>Day 3</div>
+          <div class="text-[10px] opacity-80 font-normal mt-0.5">1/11 一</div>
+        </button>
+        <button type="button" data-tab="day4" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-center transition font-bold text-xs leading-tight bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <div>Day 4</div>
+          <div class="text-[10px] opacity-80 font-normal mt-0.5">1/12 二</div>
+        </button>
+        <button type="button" data-tab="all" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-center transition font-bold text-xs leading-tight bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <div>全部總覽</div>
+          <div class="text-[10px] opacity-80 font-normal mt-0.5">精簡表格</div>
+        </button>
+        <button type="button" data-tab="tools" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-center transition font-bold text-xs leading-tight bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <div>韓文/工具</div>
+          <div class="text-[10px] opacity-80 font-normal mt-0.5">匯率・字卡</div>
+        </button>
+        <button type="button" data-tab="checklist" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-center transition font-bold text-xs leading-tight bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <div>必帶清單</div>
+          <div class="text-[10px] opacity-80 font-normal mt-0.5">防漏勾選</div>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 主內容動態渲染區 -->
+    <main id="main-container" class="flex-1 p-3 space-y-3.5">
+      <!-- 由 JavaScript 動態渲染 -->
+    </main>
+
+    <!-- 底部固定重要提醒速查卡與操作按鈕 -->
+    <footer class="px-3 pb-6 pt-2 space-y-3">
+      <!-- 重要提醒速查卡 -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-deepsea text-white px-3.5 py-2.5 flex items-center gap-2 text-xs font-bold">
+          <span>📌 重要提醒速查卡</span>
+        </div>
+        <div class="p-3.5 space-y-2.5 text-xs text-slate-700 leading-relaxed">
+          <div class="flex items-start gap-2">
+            <span class="px-1.5 py-0.5 rounded bg-sky-100 text-deepsea font-bold text-[10px] shrink-0 mt-0.5">紅眼補眠</span>
+            <span>Day 1 抵達後吃完豬肉湯飯直奔 SPA LAND 泡湯補眠 3 小時，再進飯店 A 充電。</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold text-[10px] shrink-0 mt-0.5">無人機秀</span>
+            <span>1/9 廣安里 21:00 無人機秀海邊極冷，務必先在咖啡廳吹暖氣並穿足防風保暖衣物。</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="px-1.5 py-0.5 rounded bg-[#fee2e2] text-[#b91c1c] font-bold text-[10px] shrink-0 mt-0.5">醫美注意</span>
+            <span>Day 3 務必帶護照正本。打完肉毒 <strong>21:00 前勿平躺睡覺、勿按摩臉部</strong>；另 <strong>2026 年起韓國醫美已無退稅</strong>。</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="px-1.5 py-0.5 rounded bg-[#fef3c7] text-[#92400e] font-bold text-[10px] shrink-0 mt-0.5">退稅/託運</span>
+            <span>Day 4 託運<strong>限重 15kg</strong>（飯店 B 先秤重）；金海機場 2F Gate 4 人工退稅櫃檯多至 21:00，<strong>19:20 抵達請先確認</strong>。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 操作按鈕列 -->
+      <div class="flex items-center justify-center gap-2.5 pt-1">
+        <button id="copy-text-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-bold text-white bg-skybusan hover:bg-sky-700 active:scale-[0.98] px-4 py-2.5 rounded-xl shadow-sm transition">
+          <span>📋 複製純文字行程</span>
+        </button>
+        <button id="reset-progress-btn" type="button" class="inline-flex items-center justify-center gap-1 text-xs font-bold text-slate-600 bg-white hover:bg-rose-50 hover:text-rose-600 border border-slate-200 active:scale-[0.98] px-4 py-2.5 rounded-xl transition">
+          <span>↺ 重設勾選</span>
+        </button>
+      </div>
+      <p class="text-[11px] text-center text-slate-400 leading-relaxed">
+        勾選紀錄與必帶清單皆自動儲存在您的手機瀏覽器中<br />
+        點擊綠色 <span class="text-naver font-bold">Naver Map</span> 按鈕可直接開啟韓國地圖導航
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- 全螢幕超高對比韓文放大字卡 Modal -->
+  <div id="kr-modal" class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-[480px] bg-white rounded-3xl overflow-hidden shadow-2xl border-4 border-skybusan">
+      <div class="bg-deepsea text-white px-5 py-3 flex items-center justify-between">
+        <span id="kr-modal-tag" class="text-xs font-bold bg-white/20 px-2.5 py-1 rounded-full">叫車</span>
+        <button id="close-kr-modal" type="button" class="text-white/90 hover:text-white bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg text-xs font-bold transition">
+          ✕ 關閉
+        </button>
+      </div>
+      <div class="p-6 text-center space-y-5">
+        <p id="kr-modal-text" class="font-kr text-3xl sm:text-4xl font-black text-slate-900 leading-snug tracking-tight break-keep">
+          흰여울문화마을로 가주세요.
+        </p>
+        <div class="border-t border-slate-200 pt-4">
+          <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">中文對照</div>
+          <p id="kr-modal-zh" class="text-base font-bold text-deepsea leading-relaxed">
+            白淺灘文化村入口
+          </p>
+        </div>
+        <button id="kr-modal-copy-btn" type="button" class="w-full py-3 rounded-xl bg-icebg hover:bg-sky-100 text-deepsea font-bold text-sm border border-sky-200 transition">
+          複製這句韓文
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示訊息框 (Toast，取代 alert) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap">
+    已複製到剪貼簿
+  </div>
+
+  <script>
+    // Naver Map 定位圖示 SVG
+    const NAVER_ICON_SVG = `
+      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+      </svg>
+    `;
+
+    // 完整 44 項四日行程資料庫
+    const itineraryData = [
+      {
+        id: "day1",
+        dayLabel: "Day 1",
+        dateLabel: "1/9（六）",
+        theme: "抵達釜山・SPA LAND・廣安里無人機秀",
+        items: [
+          { id: "d1-1", time: "02:50～06:05", tag: "航班", color: "sky", title: "桃園機場起飛 → 抵達釜山金海機場（韓國快 1 小時）" },
+          { id: "d1-2", time: "06:05～08:15", tag: "交通", color: "sky", title: "入境、領行李 → 搭金海輕軌至沙上站，轉地鐵 2 號線至西面站" },
+          {
+            id: "d1-3",
+            time: "08:15～09:15",
+            tag: "早餐",
+            color: "amber",
+            title: "西面早餐：松亭三代豬肉湯飯（송정3대국밥）→ 前往西面飯店 A 寄放行李",
+            price: "約 ₩9,000～11,000/人（~NT$220-270）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "松亭三代", url: "https://map.naver.com/p/search/" + encodeURIComponent("송정3대국밥 서면") }]
+          },
+          { id: "d1-4", time: "09:15～09:45", tag: "交通", color: "sky", title: "搭地鐵前往 Centum City 站" },
+          {
+            id: "d1-5",
+            time: "09:45～13:00",
+            tag: "放鬆",
+            color: "teal",
+            title: "SPA LAND 汗蒸幕（泡湯、休息、補眠，吃燻雞蛋＋甜米露）",
+            price: "門票約 ₩23,000～25,000（Klook/KKday 單買更划算，免買釜山 Pass）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "SPA LAND", url: "https://map.naver.com/p/search/" + encodeURIComponent("신세계 스파랜드 센텀시티") }]
+          },
+          {
+            id: "d1-6",
+            time: "13:00～14:30",
+            tag: "午餐/逛街",
+            color: "amber",
+            title: "新世界百貨 Centum City 午餐：Shake Shack（ShackBurger＋波浪薯條）→ 逛街、現場退稅（務必帶護照）",
+            price: "約 ₩15,000～20,000/人（~NT$370-500）",
+            badge: "務必帶護照退稅",
+            naverLinks: [{ label: "Naver Map", shortLabel: "Shake Shack", url: "https://map.naver.com/p/search/" + encodeURIComponent("쉐이크쉑 센텀시티점") }]
+          },
+          { id: "d1-7", time: "14:30～16:00", tag: "飯店", color: "slate", title: "搭地鐵返回西面飯店 A，辦理入住、休息充電" },
+          { id: "d1-8", time: "16:00～16:50", tag: "休息", color: "slate", title: "自由緩衝／飯店充電休息" },
+          { id: "d1-9", time: "16:50～17:20", tag: "交通/候位", color: "sky", title: "搭地鐵 2 號線前往廣安站（同步用 CatchTable Global App 線上候位；或到店門口平板登記窗邊席）" },
+          {
+            id: "d1-10",
+            time: "17:20～19:00",
+            tag: "晚餐",
+            color: "amber",
+            title: "廣安里晚餐：Nasari Sigdang 廣安店（海鮮刀削麵＋王生蠔煎餅）",
+            price: "約 ₩18,000～25,000/人（~NT$440-620）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "Nasari", url: "https://map.naver.com/p/search/" + encodeURIComponent("나사리식당 광안점") }]
+          },
+          {
+            id: "d1-11",
+            time: "19:00～20:40",
+            tag: "景點/咖啡",
+            color: "indigo",
+            title: "廣安里海水浴場散步拍照 → 找面海咖啡廳吹暖氣（Millac The Market／Front Coffee）",
+            price: "咖啡約 ₩5,500～7,500（~NT$135-185）",
+            naverLinks: [
+              { label: "Naver Map（Millac The Market）", shortLabel: "밀락더마켓", url: "https://map.naver.com/p/search/" + encodeURIComponent("밀락더마켓") },
+              { label: "Naver Map（Front Coffee）", shortLabel: "프론트커피", url: "https://map.naver.com/p/search/" + encodeURIComponent("프론트커피 광안리") }
+            ]
+          },
+          { id: "d1-12", time: "20:40～21:15", tag: "夜景", color: "indigo", title: "欣賞廣安大橋夜景＋21:00 場次無人機秀（海邊極冷請注意保暖）", badge: "海邊極冷注意保暖" },
+          { id: "d1-13", time: "21:15 後", tag: "飯店", color: "slate", title: "返回西面飯店 A 休息" }
+        ]
+      },
+      {
+        id: "day2",
+        dayLabel: "Day 2",
+        dateLabel: "1/10（日）",
+        theme: "天空膠囊・青沙浦・海雲台・田浦咖啡街",
+        items: [
+          { id: "d2-1", time: "07:00～07:30", tag: "早晨", color: "slate", title: "起床、簡單早餐" },
+          { id: "d2-2", time: "07:30～08:40", tag: "交通", color: "sky", title: "從西面出發，搭地鐵前往海雲台藍線公園尾浦站" },
+          {
+            id: "d2-3",
+            time: "08:40～09:00",
+            tag: "報到",
+            color: "indigo",
+            title: "天空膠囊報到、拍照",
+            naverLinks: [{ label: "Naver Map", shortLabel: "尾浦站", url: "https://map.naver.com/p/search/" + encodeURIComponent("해운대 블루라인파크 미포정거장") }]
+          },
+          { id: "d2-4", time: "09:00～09:30", tag: "景點", color: "indigo", title: "搭乘天空膠囊列車（尾浦 → 青沙浦）", note: "備註：不含在釜山 Pass 內" },
+          {
+            id: "d2-5",
+            time: "09:30～11:30",
+            tag: "景點",
+            color: "indigo",
+            title: "青沙浦拍照（灌籃高手平交道、紅白燈塔）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "青沙浦", url: "https://map.naver.com/p/search/" + encodeURIComponent("청사포") }]
+          },
+          {
+            id: "d2-6",
+            time: "11:30～12:30",
+            tag: "午餐",
+            color: "amber",
+            title: "午餐：道熙家（도희네）炭烤扇貝",
+            price: "約 ₩20,000～30,000/人（~NT$490-740）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "道熙家", url: "https://map.naver.com/p/search/" + encodeURIComponent("도희네 청사포") }]
+          },
+          { id: "d2-7", time: "12:30～13:15", tag: "交通", color: "sky", title: "搭計程車前往海雲台沙灘" },
+          {
+            id: "d2-8",
+            time: "13:15～14:15",
+            tag: "景點",
+            color: "indigo",
+            title: "海雲台海水浴場散步、拍照",
+            naverLinks: [{ label: "Naver Map", shortLabel: "海雲台海灘", url: "https://map.naver.com/p/search/" + encodeURIComponent("해운대해수욕장") }]
+          },
+          { id: "d2-9", time: "14:15～15:00", tag: "交通", color: "sky", title: "搭地鐵返回西面" },
+          {
+            id: "d2-10",
+            time: "15:00～18:00",
+            tag: "逛街/咖啡",
+            color: "amber",
+            title: "田浦咖啡街逛選物店、韓式拍貼機、喝下午茶",
+            price: "咖啡甜點約 ₩6,000～12,000（~NT$150-300）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "田浦咖啡街", url: "https://map.naver.com/p/search/" + encodeURIComponent("전포카페거리") }]
+          },
+          {
+            id: "d2-11",
+            time: "18:00～20:00",
+            tag: "晚餐",
+            color: "amber",
+            title: "田浦／西面晚餐：肉合家（Gohasun，田浦洞 674-7）／豬樹木愛（Geollyeonne Seomyeon 總店，釜田洞 126-1）",
+            price: "約 ₩25,000～35,000/人（~NT$620-870）",
+            naverLinks: [
+              { label: "Naver Map（肉合家 Gohasun）", shortLabel: "肉合家", url: "https://naver.me/5vJThhii" },
+              { label: "Naver Map（豬樹木愛 總店）", shortLabel: "豬樹木愛", url: "https://naver.me/FWTzj4k2" }
+            ]
+          },
+          { id: "d2-12", time: "20:00 後", tag: "飯店", color: "slate", title: "返回西面飯店 A 休息（當天不換飯店）" }
+        ]
+      },
+      {
+        id: "day3",
+        dayLabel: "Day 3",
+        dateLabel: "1/11（一）",
+        theme: "換飯店・白淺灘文化村・Momos Coffee・南浦洞・西面醫美",
+        items: [
+          { id: "d3-1", time: "08:30～09:15", tag: "飯店", color: "slate", title: "飯店 A 早餐、整理行李" },
+          { id: "d3-2", time: "09:15～09:30", tag: "飯店", color: "slate", title: "飯店 A 退房" },
+          { id: "d3-3", time: "09:30～10:00", tag: "換飯店", color: "sky", title: "前往西面飯店 B 寄放行李", note: "備註：寄放後往影島白淺灘車程約 25～35 分鐘，請抓緊時間" },
+          {
+            id: "d3-4",
+            time: "10:00～11:30",
+            tag: "景點",
+            color: "indigo",
+            title: "白淺灘文化村：海崖步道一路往南散步拍照（不走回頭路）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "白淺灘", url: "https://map.naver.com/p/search/" + encodeURIComponent("흰여울문화마을") }]
+          },
+          {
+            id: "d3-5",
+            time: "11:30～12:30",
+            tag: "咖啡",
+            color: "amber",
+            title: "Momos Coffee 影島烘豆廠（모모스커피 로스터리&커피바）→ 精品手沖／特調、買豆子與掛耳包",
+            price: "約 ₩6,000～10,000/杯（~NT$150-250）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "Momos", url: "https://map.naver.com/p/search/" + encodeURIComponent("모모스커피 로스터리&커피바") }]
+          },
+          {
+            id: "d3-6",
+            time: "12:30～14:30",
+            tag: "小吃",
+            color: "amber",
+            title: "南浦洞・BIFF 廣場「元祖黑糖堅果糖餅（씨앗호떡）」＋ 富平罐頭市場（辣炒年糕、魚板湯、綠豆煎餅，分食淺嚐）",
+            price: "小吃每樣約 ₩2,000～5,000（~NT$50-125）",
+            naverLinks: [
+              { label: "Naver Map（BIFF 堅果糖餅）", shortLabel: "BIFF糖餅", url: "https://map.naver.com/p/search/" + encodeURIComponent("BIFF광장 씨앗호떡") },
+              { label: "Naver Map（富平罐頭市場）", shortLabel: "富平市場", url: "https://map.naver.com/p/search/" + encodeURIComponent("부평깡통시장") }
+            ]
+          },
+          { id: "d3-7", time: "14:30～15:00", tag: "交通", color: "sky", title: "搭車返回西面醫美診所" },
+          {
+            id: "d3-8",
+            time: "15:00～17:00",
+            tag: "醫美",
+            color: "red",
+            title: "西面醫美療程：基礎皮秒＋肉毒",
+            alertBadge: "務必帶護照正本・21:00 前勿平躺睡覺・勿按摩臉部"
+          },
+          {
+            id: "d3-9",
+            time: "17:00～18:30",
+            tag: "晚餐",
+            color: "amber",
+            title: "西面晚餐（術後清淡飲食）：三五亭 西面店（삼오정 서면점，避辛辣與酒精，熱湯吹涼再喝）",
+            price: "約 ₩12,000～16,000/人（~NT$300-400）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "三五亭", url: "https://map.naver.com/p/search/" + encodeURIComponent("삼오정 서면점") }]
+          },
+          {
+            id: "d3-10",
+            time: "18:30～20:30",
+            tag: "購物/保養",
+            color: "teal",
+            title: "Olive Young 買無酒精純保濕／積雪草面膜 → 西面地下街或大創逛街",
+            naverLinks: [{ label: "Naver Map", shortLabel: "OliveYoung", url: "https://map.naver.com/p/search/" + encodeURIComponent("올리브영 서면") }]
+          },
+          { id: "d3-11", time: "20:30 後", tag: "飯店", color: "slate", title: "返回西面飯店 B，依診所指示保養及休息" }
+        ]
+      },
+      {
+        id: "day4",
+        dayLabel: "Day 4",
+        dateLabel: "1/12（二）",
+        theme: "Strut 咖啡・辣炒章魚・樂天百貨西面採買・晚班機",
+        items: [
+          { id: "d4-1", time: "09:30～10:30", tag: "飯店", color: "slate", title: "睡飽吃早餐 → 退房並將行李寄放在西面飯店 B" },
+          {
+            id: "d4-2",
+            time: "10:30～12:15",
+            tag: "咖啡",
+            color: "amber",
+            title: "Strut Coffee（田浦）：手沖與配方豆、點心、買咖啡豆或掛耳包",
+            price: "約 ₩5,500～8,000/杯（~NT$135-200）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "Strut", url: "https://map.naver.com/p/search/" + encodeURIComponent("스트럿커피") }]
+          },
+          {
+            id: "d4-3",
+            time: "12:15～13:45",
+            tag: "午餐",
+            color: "amber",
+            title: "西面午餐：螞蟻家辣炒章魚（개미집 서면점）",
+            price: "約 ₩12,000～14,000/人（~NT$300-350）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "螞蟻家", url: "https://map.naver.com/p/search/" + encodeURIComponent("개미집 서면점") }]
+          },
+          {
+            id: "d4-4",
+            time: "13:45～17:15",
+            tag: "採買",
+            color: "teal",
+            title: "樂天百貨（釜山本店）＋西面集中採買衝刺：樂天超市、Olive Young 旗艦店、西面地下街、大創（買完回飯店 B 裝箱秤重）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "樂天百貨", url: "https://map.naver.com/p/search/" + encodeURIComponent("롯데백화점 부산본점") }]
+          },
+          {
+            id: "d4-5",
+            time: "17:15～18:15",
+            tag: "晚餐",
+            color: "amber",
+            title: "西面晚餐：돈화당 서면점（抓好分食份量避免搭機前太撐，18:15 準時收尾）",
+            price: "約 ₩13,000～18,000/人（~NT$320-445）",
+            naverLinks: [{ label: "Naver Map", shortLabel: "돈화당", url: "https://map.naver.com/p/search/" + encodeURIComponent("돈화당 서면점") }]
+          },
+          { id: "d4-6", time: "18:15～18:30", tag: "飯店", color: "slate", title: "回西面飯店 B 領取行李" },
+          { id: "d4-7", time: "18:30～19:20", tag: "交通", color: "sky", title: "從西面搭計程車前往金海機場（避開 18:00 最塞尖峰，約 30～40 分鐘）" },
+          { id: "d4-8", time: "19:20～21:50", tag: "機場/返程", color: "red", title: "金海機場辦理退稅（人工櫃檯 2F Gate 4 多至 21:00，建議抵達先確認）、託運（限重 15kg）、安檢出境 → 21:50 起飛，23:25 抵達桃園機場", badge: "託運限重 15kg" }
+        ]
+      }
+    ];
+
+    // 韓文放大字卡資料
+    const koreanCardsData = [
+      { tag: "叫車", zh: "白淺灘文化村入口", kr: "흰여울문화마을로 가주세요." },
+      { tag: "叫車", zh: "Momos Coffee 影島烘豆廠", kr: "모모스커피 로스터리&커피바(영도)로 가주세요." },
+      { tag: "叫車", zh: "金海國際機場", kr: "김해국제공항으로 가주세요." },
+      { tag: "叫車", zh: "回西面站", kr: "서면역으로 가주세요." },
+      { tag: "點餐・醫美後", zh: "不要辣、不要胡椒、湯溫一點、不要酒", kr: "안 맵게 해주세요. 후추 빼주시고, 국물은 너무 뜨겁지 않게 해주세요. 술은 안 마십니다." },
+      { tag: "退稅", zh: "我要現場退稅（Tax Free）", kr: "즉시 환급(택스 프리) 부탁드립니다." },
+      { tag: "飯店", zh: "我想先寄放行李，晚點來拿", kr: "짐을 먼저 맡겨둘 수 있을까요? 나중에 찾으러 오겠습니다." },
+      { tag: "飯店", zh: "我要領回寄放的行李", kr: "맡겨둔 짐을 찾으러 왔습니다." }
+    ];
+
+    // 必帶清單資料（獨立儲存）
+    const checklistGroups = [
+      {
+        title: "證件與票券",
+        icon: "🪪",
+        items: [
+          { id: "cl-1", label: "護照正本（醫美＋退稅必備）" },
+          { id: "cl-2", label: "天空膠囊列車 QR Code" },
+          { id: "cl-3", label: "SPA LAND 電子憑證" },
+          { id: "cl-4", label: "WOWPASS／T-money 交通卡" },
+          { id: "cl-5", label: "eSIM／漫遊確認" }
+        ]
+      },
+      {
+        title: "醫美與保暖",
+        icon: "🧣",
+        items: [
+          { id: "cl-6", label: "無酒精純保濕／積雪草面膜（或當地 Olive Young 買）" },
+          { id: "cl-7", label: "防風保暖外套＋圍巾" },
+          { id: "cl-8", label: "暖暖包" },
+          { id: "cl-9", label: "護唇膏與乳液" }
+        ]
+      },
+      {
+        title: "15kg 打包與回程",
+        icon: "🧳",
+        items: [
+          { id: "cl-10", label: "行李電子秤（顧好 15 公斤限重）" },
+          { id: "cl-11", label: "折疊購物袋" },
+          { id: "cl-12", label: "牙刷牙膏（韓國多不免費提供）" },
+          { id: "cl-13", label: "萬用轉接頭（韓國雙圓孔 220V）" }
+        ]
+      }
+    ];
+
+    const tagColors = {
+      sky: "bg-sky-50 text-sky-700 border-sky-200",
+      amber: "bg-[#fef3c7] text-[#92400e] border-amber-200",
+      teal: "bg-teal-50 text-teal-700 border-teal-200",
+      indigo: "bg-indigo-50 text-indigo-700 border-indigo-200",
+      red: "bg-[#fee2e2] text-[#b91c1c] border-red-200",
+      slate: "bg-slate-100 text-slate-600 border-slate-200"
+    };
+
+    // 狀態管理
+    const TRIP_STORAGE_KEY = "busan_trip_2027_checked_v4";
+    const CHECKLIST_STORAGE_KEY = "busan_trip_2027_checklist_v1";
+
+    let checkedItems = {};
+    let checklistState = {};
+    let currentTab = "day1";
+
+    // 快算卡狀態
+    let fxRate = 0.0248;
+    let fxTaxRefund = false;
+    let fxKrwValue = "30000";
+
+    try {
+      const savedTrip = localStorage.getItem(TRIP_STORAGE_KEY);
+      if (savedTrip) checkedItems = JSON.parse(savedTrip);
+      const savedList = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+      if (savedList) checklistState = JSON.parse(savedList);
+    } catch (e) {
+      checkedItems = {};
+      checklistState = {};
+    }
+
+    function saveTripState() {
+      try {
+        localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify(checkedItems));
+      } catch (e) {}
+      updateHeaderProgress();
+    }
+
+    function saveChecklistState() {
+      try {
+        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(checklistState));
+      } catch (e) {}
+    }
+
+    function updateHeaderProgress() {
+      // 頂部橫幅已移除，保留函式供儲存流程安全呼叫
+      return;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("opacity-0"), 2000);
+    }
+
+    // 複製文字（相容 iframe 環境）
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg || "已複製到剪貼簿");
+      } catch (err) {
+        showToast("複製失敗，請手動選取文字");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // 渲染單日卡片檢視
+    function renderDayView(day) {
+      const total = day.items.length;
+      const done = day.items.filter(i => !!checkedItems[i.id]).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const cardsHtml = day.items.map(item => {
+        const isDone = !!checkedItems[item.id];
+        const tagClass = tagColors[item.color] || tagColors.slate;
+
+        const priceHtml = item.price
+          ? `<div class="price-badge mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#fef3c7] text-[#92400e] border border-amber-200 text-xs font-semibold leading-snug">
+              <span class="shrink-0">💰</span>
+              <span>${item.price}</span>
+            </div>`
+          : "";
+
+        const alertHtml = item.alertBadge
+          ? `<div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#fee2e2] text-[#b91c1c] border border-red-200 text-xs font-bold leading-snug">
+              <span class="shrink-0">⚠️</span>
+              <span>${item.alertBadge}</span>
+            </div>`
+          : "";
+
+        const smallBadgeHtml = item.badge
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#fee2e2] text-[#b91c1c] border border-red-200 shrink-0">${item.badge}</span>`
+          : "";
+
+        const noteHtml = item.note
+          ? `<p class="item-sub mt-1.5 text-xs text-slate-600 bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1.5 leading-relaxed">${item.note}</p>`
+          : "";
+
+        const naverHtml = item.naverLinks && item.naverLinks.length > 0
+          ? `<div class="mt-2.5 flex flex-wrap gap-2">
+              ${item.naverLinks.map(l => `
+                <a href="${l.url}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#03c75a] hover:bg-[#02b350] active:scale-[0.98] text-white text-xs font-bold shadow-xs transition">
+                  ${NAVER_ICON_SVG}
+                  <span>${l.label}</span>
+                </a>
+              `).join("")}
+            </div>`
+          : "";
+
+        return `
+          <article class="rounded-2xl border p-3.5 transition-all shadow-xs ${isDone ? 'bg-slate-50/90 border-slate-200/70 item-done' : 'bg-white border-slate-200'}">
+            <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-100">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="tabular-time text-xs font-extrabold text-deepsea bg-icebg px-2.5 py-0.5 rounded-lg border border-sky-200/70">
+                  ${item.time}
+                </span>
+                ${smallBadgeHtml}
+              </div>
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-md border shrink-0 ${tagClass}">
+                ${item.tag}
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <button type="button" onclick="toggleTripItem('${item.id}')" aria-label="勾選完成"
+                class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${isDone ? 'bg-deepsea border-deepsea text-white' : 'bg-white border-slate-300 hover:border-skybusan active:scale-90'}">
+                ${isDone ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>' : ''}
+              </button>
+              <div class="flex-1 min-w-0">
+                <h3 class="item-title text-[14.5px] font-bold text-slate-800 leading-snug break-words">
+                  ${item.title}
+                </h3>
+                ${alertHtml}
+                ${priceHtml}
+                ${noteHtml}
+                ${naverHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      return `
+        <section class="space-y-3">
+          <div class="bg-white rounded-2xl p-3.5 border border-sky-200/80 shadow-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="bg-deepsea text-white text-xs font-bold px-2.5 py-1 rounded-lg">${day.dayLabel}</span>
+                <h2 class="text-base font-extrabold text-deepsea">${day.dateLabel}</h2>
+              </div>
+              <span class="text-xs font-bold text-skybusan font-mono">${done}/${total} (${pct}%)</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-1.5 font-medium">${day.theme}</p>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2.5">
+              <div class="h-full bg-skybusan transition-all duration-300 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+          <div class="space-y-2.5">${cardsHtml}</div>
+        </section>
+      `;
+    }
+
+    // 渲染「全部總覽」精簡表格
+    function renderAllOverview() {
+      return itineraryData.map(day => {
+        const rowsHtml = day.items.map(item => {
+          const isDone = !!checkedItems[item.id];
+          const priceHtml = item.price
+            ? `<div class="price-badge mt-1 inline-block px-2 py-0.5 rounded bg-[#fef3c7] text-[#92400e] border border-amber-200 text-[10.5px] font-semibold">💰 ${item.price}</div>`
+            : "";
+          const alertHtml = item.alertBadge
+            ? `<div class="mt-1 inline-block px-2 py-0.5 rounded bg-[#fee2e2] text-[#b91c1c] border border-red-200 text-[10.5px] font-bold">⚠️ ${item.alertBadge}</div>`
+            : "";
+          const naverBtns = item.naverLinks && item.naverLinks.length > 0
+            ? `<div class="mt-1.5 flex flex-wrap gap-1.5">
+                ${item.naverLinks.map(l => `
+                  <a href="${l.url}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#03c75a] hover:bg-[#02b350] text-white text-[10.5px] font-bold transition">
+                    ${NAVER_ICON_SVG}
+                    <span>${l.shortLabel}</span>
+                  </a>
+                `).join("")}
+              </div>`
+            : "";
+
+          return `
+            <tr class="border-b border-slate-100 last:border-b-0 ${isDone ? 'bg-slate-50/80 item-done' : 'bg-white'}">
+              <td class="w-[92px] align-top py-2.5 pl-2.5 pr-1.5 border-r border-slate-100">
+                <div class="tabular-time text-[11px] font-extrabold text-deepsea leading-tight">${item.time}</div>
+              </td>
+              <td class="align-top py-2.5 px-2.5">
+                <div class="flex items-start gap-2">
+                  <button type="button" onclick="toggleTripItem('${item.id}')" aria-label="勾選完成"
+                    class="mt-0.5 w-4 h-4 rounded border-2 flex items-center justify-center shrink-0 transition ${isDone ? 'bg-deepsea border-deepsea text-white' : 'border-slate-300 bg-white'}">
+                    ${isDone ? '<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                  </button>
+                  <div class="flex-1 min-w-0">
+                    <div class="item-title text-xs font-bold text-slate-800 leading-snug">${item.title}</div>
+                    ${alertHtml}
+                    ${priceHtml}
+                    ${naverBtns}
+                  </div>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        return `
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="bg-deepsea text-white px-3.5 py-2 flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold">${day.dayLabel}｜${day.dateLabel}</span>
+              <span class="text-[10.5px] text-sky-100 truncate">${day.theme}</span>
+            </div>
+            <table class="w-full border-collapse table-fixed">
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </section>
+        `;
+      }).join("");
+    }
+
+    // 渲染「韓文/工具」分頁
+    function renderToolsView() {
+      const krwNum = parseFloat(fxKrwValue) || 0;
+      const effectiveKrw = fxTaxRefund ? krwNum * (1 - 0.075) : krwNum;
+      const twdNum = Math.round(effectiveKrw * fxRate);
+
+      const cardsHtml = koreanCardsData.map((card, idx) => `
+        <button type="button" onclick="openKoreanModal(${idx})"
+          class="w-full text-left bg-white hover:bg-sky-50/60 active:scale-[0.99] rounded-2xl p-3.5 border border-slate-200 shadow-xs transition flex items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-100 text-deepsea">${card.tag}</span>
+              <span class="text-xs font-bold text-slate-700">${card.zh}</span>
+            </div>
+            <p class="font-kr text-base font-bold text-deepsea leading-snug break-keep">${card.kr}</p>
+          </div>
+          <span class="shrink-0 self-center text-[11px] font-bold text-skybusan bg-icebg border border-sky-200 px-2 py-1 rounded-lg">放大</span>
+        </button>
+      `).join("");
+
+      return `
+        <!-- 1. 即時韓元 ⇄ 台幣快算卡 -->
+        <section class="bg-white rounded-2xl border border-sky-200 shadow-sm overflow-hidden">
+          <div class="bg-deepsea text-white px-4 py-2.5 flex items-center justify-between">
+            <h2 class="text-sm font-extrabold">💱 韓元 ⇄ 台幣快算卡</h2>
+            <span class="text-[11px] text-amber-200 font-mono font-bold">1 KRW = ${fxRate.toFixed(4)} TWD</span>
+          </div>
+
+          <div class="p-4 space-y-3.5">
+            <!-- 匯率微調與退稅開關 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-icebg rounded-xl p-2.5 border border-sky-100">
+              <label class="flex items-center gap-1.5 text-xs font-semibold text-deepsea">
+                <span>匯率微調：</span>
+                <input id="fx-rate-input" type="number" step="0.0001" value="${fxRate}"
+                  class="w-20 px-2 py-1 text-xs font-mono font-bold bg-white border border-sky-200 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-skybusan" />
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                <input id="fx-tax-toggle" type="checkbox" ${fxTaxRefund ? "checked" : ""} class="sr-only peer">
+                <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-naver"></div>
+                <span class="text-[11px] font-bold text-slate-700">退稅後 (-7.5%)</span>
+              </label>
+            </div>
+
+            <!-- 雙向輸入框 -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">韓元 (₩ KRW)</label>
+                <input id="fx-krw-input" type="number" inputmode="numeric" value="${fxKrwValue}" placeholder="輸入韓元"
+                  class="w-full px-3 py-2.5 rounded-xl border-2 border-sky-200 focus:border-skybusan focus:outline-none font-mono text-lg font-extrabold text-deepsea bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">約合台幣 (NT$ TWD)</label>
+                <input id="fx-twd-input" type="number" inputmode="numeric" value="${twdNum}" placeholder="輸入台幣"
+                  class="w-full px-3 py-2.5 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none font-mono text-lg font-extrabold text-[#92400e] bg-[#fef3c7]/50" />
+              </div>
+            </div>
+
+            <!-- 常用面額一鍵按鈕 -->
+            <div class="grid grid-cols-3 gap-1.5">
+              ${[5000, 10000, 30000, 50000, 100000].map(amt => `
+                <button type="button" onclick="setFxAmount(${amt})"
+                  class="py-2 px-2 rounded-xl bg-slate-100 hover:bg-sky-100 active:scale-95 text-deepsea font-mono text-xs font-bold transition">
+                  ₩${amt.toLocaleString()}
+                </button>
+              `).join("")}
+              <button type="button" onclick="setFxAmount(0)"
+                class="py-2 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-700 text-xs font-bold transition">
+                歸零
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 一鍵全螢幕韓文放大字卡 -->
+        <section class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-sm font-extrabold text-deepsea">🗣️ 秀給司機／店員看的韓文字卡</h2>
+            <span class="text-[11px] font-medium text-slate-500">點擊卡片可全螢幕放大</span>
+          </div>
+          <div class="space-y-2">
+            ${cardsHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    // 渲染「必帶清單」分頁
+    function renderChecklistView() {
+      const allItems = checklistGroups.flatMap(g => g.items);
+      const doneCount = allItems.filter(i => !!checklistState[i.id]).length;
+      const pct = allItems.length > 0 ? Math.round((doneCount / allItems.length) * 100) : 0;
+
+      const groupsHtml = checklistGroups.map(group => `
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="bg-icebg border-b border-sky-100 px-3.5 py-2.5 flex items-center gap-2">
+            <span>${group.icon}</span>
+            <h3 class="text-sm font-extrabold text-deepsea">${group.title}</h3>
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${group.items.map(item => {
+              const checked = !!checklistState[item.id];
+              return `
+                <button type="button" onclick="toggleChecklistItem('${item.id}')"
+                  class="w-full px-3.5 py-3 flex items-center gap-3 text-left transition ${checked ? 'bg-slate-50/80' : 'hover:bg-sky-50/40'}">
+                  <span class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${checked ? 'bg-naver border-naver text-white' : 'border-slate-300 bg-white'}">
+                    ${checked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                  </span>
+                  <span class="text-[13.5px] font-medium leading-snug ${checked ? 'line-through text-slate-400' : 'text-slate-800'}">
+                    ${item.label}
+                  </span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `).join("");
+
+      return `
+        <div class="bg-white rounded-2xl p-3.5 border border-sky-200 shadow-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-deepsea">✅ 出發防漏必帶清單</h2>
+            <span class="text-xs font-bold font-mono text-naver">${doneCount} / ${allItems.length} (${pct}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2">
+            <div class="h-full bg-naver transition-all duration-300 rounded-full" style="width: ${pct}%"></div>
+          </div>
+        </div>
+        <div class="space-y-3">${groupsHtml}</div>
+        <div class="text-center pt-1">
+          <button type="button" onclick="resetChecklist()" class="text-xs font-bold text-slate-500 hover:text-rose-600 bg-white border border-slate-200 px-3.5 py-2 rounded-lg transition">
+            重設必帶清單
+          </button>
+        </div>
+      `;
+    }
+
+    // 主渲染函數
+    function renderMain() {
+      const container = document.getElementById("main-container");
+      if (currentTab === "all") {
+        container.innerHTML = renderAllOverview();
+      } else if (currentTab === "tools") {
+        container.innerHTML = renderToolsView();
+        bindToolsEvents();
+      } else if (currentTab === "checklist") {
+        container.innerHTML = renderChecklistView();
+      } else {
+        const day = itineraryData.find(d => d.id === currentTab) || itineraryData[0];
+        container.innerHTML = renderDayView(day);
+      }
+    }
+
+    // 綁定「韓元快算卡」輸入與切換事件
+    function bindToolsEvents() {
+      const krwInput = document.getElementById("fx-krw-input");
+      const twdInput = document.getElementById("fx-twd-input");
+      const rateInput = document.getElementById("fx-rate-input");
+      const taxToggle = document.getElementById("fx-tax-toggle");
+
+      if (!krwInput || !twdInput) return;
+
+      const updateFromKrw = () => {
+        fxKrwValue = krwInput.value;
+        const krw = parseFloat(fxKrwValue) || 0;
+        const eff = fxTaxRefund ? krw * (1 - 0.075) : krw;
+        twdInput.value = krw === 0 ? "" : Math.round(eff * fxRate);
+      };
+
+      const updateFromTwd = () => {
+        const twd = parseFloat(twdInput.value) || 0;
+        const factor = fxTaxRefund ? (1 - 0.075) * fxRate : fxRate;
+        const krw = factor > 0 ? Math.round(twd / factor) : 0;
+        fxKrwValue = twd === 0 ? "" : String(krw);
+        krwInput.value = fxKrwValue;
+      };
+
+      krwInput.addEventListener("input", updateFromKrw);
+      twdInput.addEventListener("input", updateFromTwd);
+      rateInput.addEventListener("input", () => {
+        const r = parseFloat(rateInput.value);
+        if (r > 0) {
+          fxRate = r;
+          updateFromKrw();
+        }
+      });
+      taxToggle.addEventListener("change", () => {
+        fxTaxRefund = taxToggle.checked;
+        updateFromKrw();
+      });
+    }
+
+    window.setFxAmount = function(amt) {
+      fxKrwValue = amt === 0 ? "" : String(amt);
+      const krwInput = document.getElementById("fx-krw-input");
+      const twdInput = document.getElementById("fx-twd-input");
+      if (krwInput && twdInput) {
+        krwInput.value = fxKrwValue;
+        const eff = fxTaxRefund ? amt * (1 - 0.075) : amt;
+        twdInput.value = amt === 0 ? "" : Math.round(eff * fxRate);
+      }
+    };
+
+    // 全域切換行程勾選
+    window.toggleTripItem = function(id) {
+      checkedItems[id] = !checkedItems[id];
+      saveTripState();
+      renderMain();
+    };
+
+    // 全域切換必帶清單勾選
+    window.toggleChecklistItem = function(id) {
+      checklistState[id] = !checklistState[id];
+      saveChecklistState();
+      renderMain();
+    };
+
+    window.resetChecklist = function() {
+      checklistState = {};
+      saveChecklistState();
+      renderMain();
+      showToast("已重設必帶清單勾選狀態");
+    };
+
+    // 韓文全螢幕 Modal 操作
+    let currentModalKrText = "";
+    window.openKoreanModal = function(idx) {
+      const card = koreanCardsData[idx];
+      if (!card) return;
+      currentModalKrText = card.kr;
+      document.getElementById("kr-modal-tag").textContent = card.tag;
+      document.getElementById("kr-modal-text").textContent = card.kr;
+      document.getElementById("kr-modal-zh").textContent = card.zh;
+      document.getElementById("kr-modal").classList.remove("hidden");
+    };
+
+    document.getElementById("close-kr-modal").addEventListener("click", () => {
+      document.getElementById("kr-modal").classList.add("hidden");
+    });
+
+    document.getElementById("kr-modal").addEventListener("click", (e) => {
+      if (e.target.id === "kr-modal") {
+        document.getElementById("kr-modal").classList.add("hidden");
+      }
+    });
+
+    document.getElementById("kr-modal-copy-btn").addEventListener("click", () => {
+      copyTextFallback(currentModalKrText, "已複製這句韓文！");
+    });
+
+    // 分頁切換
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("bg-deepsea", "text-white", "shadow-sm");
+          b.classList.add("bg-slate-100", "text-slate-600");
+        });
+        btn.classList.remove("bg-slate-100", "text-slate-600");
+        btn.classList.add("bg-deepsea", "text-white", "shadow-sm");
+        renderMain();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // 重設行程勾選
+    document.getElementById("reset-progress-btn").addEventListener("click", () => {
+      checkedItems = {};
+      saveTripState();
+      renderMain();
+      showToast("已重設所有行程勾選紀錄");
+    });
+
+    // 複製純文字行程
+    document.getElementById("copy-text-btn").addEventListener("click", () => {
+      const lines = ["【釜山 4 天 3 夜行程（2027/1/9-1/12）】\n"];
+      itineraryData.forEach(day => {
+        lines.push(`=== ${day.dayLabel}｜${day.dateLabel} ${day.theme} ===`);
+        day.items.forEach(item => {
+          lines.push(`${item.time}｜${item.title}`);
+          if (item.alertBadge) lines.push(`  ⚠️ ${item.alertBadge}`);
+          if (item.price) lines.push(`  💰 ${item.price}`);
+          if (item.note) lines.push(`  • ${item.note}`);
+          if (item.naverLinks && item.naverLinks.length) {
+            item.naverLinks.forEach(l => lines.push(`  📍 ${l.shortLabel}：${l.url}`));
+          }
+        });
+        lines.push("");
+      });
+      copyTextFallback(lines.join("\n"), "已複製含價位與 Naver Map 的完整行程！");
+    });
+
+    // 初始化
+    updateHeaderProgress();
+    renderMain();
+  </script>
+</body>
+</html>
